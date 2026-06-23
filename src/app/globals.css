@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
+@theme {
+  --color-bunker-bg: #08080f;
+  --color-bunker-card: #14141f;
+  --color-bunker-border: #1e1e2e;
+  --color-neon-purple: #7c3aed;
+  --color-neon-cyan: #06b6d4;
+  --color-price-green: #10b981;
+
+  --font-orbitron: var(--font-orbitron);
+  --font-grotesk: var(--font-grotesk);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #08080f;
+  --foreground: #f1f5f9;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Neon glow utilities */
+.glow-purple {
+  text-shadow: 0 0 20px #7c3aed, 0 0 40px #7c3aed80;
+}
+
+.glow-cyan {
+  text-shadow: 0 0 20px #06b6d4, 0 0 40px #06b6d440;
+}
+
+.glow-border-purple {
+  box-shadow: 0 0 15px #7c3aed40, inset 0 0 15px #7c3aed10;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #08080f;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e1e2e;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7c3aed;
 }
